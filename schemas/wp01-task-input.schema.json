@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creative-agent-studio.local/schemas/wp01-task-input.schema.json",
+  "title": "CAS WP01 task input snapshot",
+  "type": "object",
+  "required": ["task_id", "project_id", "task_type", "scope", "planned_refs", "resolved_refs", "submitted_refs", "observed_refs", "locked_rules", "gate"],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "task_type": {"type": "string", "minLength": 1},
+    "scope": {"type": "object", "required": ["episode_id"], "properties": {"episode_id": {"type": "string"}, "scene_occurrence_id": {"type": ["string", "null"]}, "shot_id": {"type": ["string", "null"]}, "segment_id": {"type": ["string", "null"]}}, "additionalProperties": false},
+    "planned_refs": {"$ref": "#/$defs/refs"},
+    "resolved_refs": {"$ref": "#/$defs/refs"},
+    "submitted_refs": {"$ref": "#/$defs/refs"},
+    "observed_refs": {"type": "object", "required": ["evidence_status", "refs"], "properties": {"evidence_status": {"enum": ["OBSERVED", "UNKNOWN", "NOT_APPLICABLE"]}, "refs": {"$ref": "#/$defs/refs"}, "evidence_ref": {"type": ["string", "null"]}}, "additionalProperties": false},
+    "locked_rules": {"type": "array", "items": {"type": "string"}},
+    "gate": {"enum": ["BLOCKED", "READY_FOR_QC", "READY_FOR_HUMAN", "APPROVED"]}
+  },
+  "$defs": {"refs": {"type": "array", "items": {"type": "object", "required": ["project_id", "entity_id", "revision_id", "purpose", "sha256"], "properties": {"project_id": {"type": "string"}, "entity_id": {"type": "string"}, "revision_id": {"type": "string"}, "state_id": {"type": ["string", "null"]}, "view_type": {"type": ["string", "null"]}, "purpose": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "approval_status": {"enum": ["APPROVED", "PENDING", "RETURNED", "REJECTED"]}, "dependency_status": {"enum": ["CURRENT", "REVIEW_REQUIRED", "STALE", "SUPERSEDED", "REVOKED"]}}, "additionalProperties": false}}}
+}

@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://creative-agent-studio.local/schemas/wp01-artifact-envelope.schema.json",
+  "title":"CAS artifact revision envelope candidate",
+  "type":"object",
+  "required":["artifact_id","artifact_type","schema_version","revision_id","project_id","scope","producer_agent","task_id","created_at","input_refs","content","files","qc_status","approval_status","dependency_status"],
+  "properties":{
+    "artifact_id":{"type":"string","minLength":1},"artifact_type":{"type":"string","pattern":"^D(0[1-9]|1[0-9]|2[01])$"},"schema_version":{"type":"string"},"revision_id":{"type":"string"},"project_id":{"type":"string"},"scope":{"type":"object"},"producer_agent":{"type":"object","required":["id","definition_version"],"properties":{"id":{"type":"string"},"definition_version":{"type":"string"}},"additionalProperties":false},"task_id":{"type":"string"},"created_at":{"type":"string","format":"date-time"},
+    "input_refs":{"type":"array","items":{"$ref":"#/$defs/ref"}},"content":{"type":"object"},"files":{"type":"array","items":{"$ref":"#/$defs/file"}},"qc_status":{"enum":["NOT_STARTED","PENDING","PASS","FAIL","BLOCKED"]},"approval_status":{"enum":["NOT_REQUIRED","PENDING","APPROVED","RETURNED","REJECTED","DEFERRED"]},"dependency_status":{"enum":["CURRENT","REVIEW_REQUIRED","STALE","SUPERSEDED","REVOKED"]},"supersedes":{"type":["string","null"]},"run_id":{"type":["string","null"]}
+  },
+  "$defs":{"ref":{"type":"object","required":["artifact_id","revision_id","project_id","purpose","sha256"],"properties":{"artifact_id":{"type":"string"},"revision_id":{"type":"string"},"project_id":{"type":"string"},"artifact_type":{"type":"string"},"scope":{"type":"object"},"state_id":{"type":["string","null"]},"view_type":{"type":["string","null"]},"purpose":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"approval_status":{"type":"string"},"dependency_status":{"type":"string"}},"additionalProperties":false},"file":{"type":"object","required":["relative_path","sha256","media_type","byte_length"],"properties":{"relative_path":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"media_type":{"type":"string"},"byte_length":{"type":"integer","minimum":0},"width":{"type":"integer","minimum":1},"height":{"type":"integer","minimum":1}},"additionalProperties":false}}
+}
